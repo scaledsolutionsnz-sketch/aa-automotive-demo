@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rate Your Experience | AA Automotive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0d1117;
+      --primary-light: #161b22;
+      --primary-mid: #1c2333;
+      --accent: #2563eb;
+      --accent-light: #60a5fa;
+      --accent-glow: rgba(37,99,235,0.25);
+      --text: #f1f5f9;
+      --muted: rgba(241,245,249,0.6);
+      --border: rgba(241,245,249,0.08);
+      --radius: 14px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--primary);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAV */
+    nav {
+      background: rgba(13,17,23,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--accent-light); }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .back-link:hover { color: var(--text); }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    main::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .card {
+      background: var(--primary-light);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3.5rem 3rem;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      animation: cardIn 0.5s cubic-bezier(0.4,0,0.2,1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .business-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 8px 30px var(--accent-glow);
+    }
+
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+
+    /* STARS */
+    .stars-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 3rem;
+      line-height: 1;
+      color: rgba(241,245,249,0.2);
+      transition: color var(--transition), transform var(--transition);
+      padding: 0.1rem;
+      outline: none;
+    }
+
+    .star-btn:hover,
+    .star-btn.hovered,
+    .star-btn.selected {
+      color: #f59e0b;
+      transform: scale(1.15);
+    }
+
+    .star-btn.selected {
+      animation: starPop 0.25s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    @keyframes starPop {
+      from { transform: scale(0.8); }
+      to { transform: scale(1.15); }
+    }
+
+    .rating-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      min-height: 1.6rem;
+      margin-bottom: 2rem;
+      transition: opacity var(--transition);
+    }
+
+    .rating-label.hidden { opacity: 0; }
+
+    /* CTA */
+    .cta-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 1rem 1.5rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+      opacity: 0.4;
+      pointer-events: none;
+      letter-spacing: 0.01em;
+    }
+
+    .cta-btn.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .cta-btn.active:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--accent-glow);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 2rem 0;
+    }
+
+    .footer-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: rgba(241,245,249,0.3);
+    }
+
+    @media (max-width: 560px) {
+      .card { padding: 2.5rem 1.5rem; }
+      .star-btn { font-size: 2.5rem; gap: 0.5rem; }
+      .stars-wrap { gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">AA <span>Automotive</span></a>
+    <a href="index.html" class="back-link">← Back to site</a>
+  </nav>
+
+  <main>
+    <div class="card">
+      <div class="business-icon">🔧</div>
+      <h1 class="card-title">How Did We Do?</h1>
+      <p class="card-sub">AA Automotive, Queenstown — thank you for visiting us. Your feedback helps us keep our 5-star service going strong.</p>
+
+      <div class="stars-wrap" id="starsWrap" role="group" aria-label="Star rating">
+        <button class="star-btn" data-value="1" aria-label="1 star">★</button>
+        <button class="star-btn" data-value="2" aria-label="2 stars">★</button>
+        <button class="star-btn" data-value="3" aria-label="3 stars">★</button>
+        <button class="star-btn" data-value="4" aria-label="4 stars">★</button>
+        <button class="star-btn" data-value="5" aria-label="5 stars">★</button>
+      </div>
+
+      <div class="rating-label hidden" id="ratingLabel">—</div>
+
+      <button class="cta-btn" id="ctaBtn">Continue</button>
+
+      <div class="divider"></div>
+      <p class="footer-note">
+        Selecting 4–5 stars will take you to our Google Reviews page so you can share your experience publicly. 1–3 stars goes to our private feedback form so we can make it right.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 AA Automotive — Queenstown, New Zealand
+  </footer>
+
+  <script>
+    const stars = document.querySelectorAll('.star-btn');
+    const ctaBtn = document.getElementById('ctaBtn');
+    const ratingLabel = document.getElementById('ratingLabel');
+    const labels = ['', 'Poor', 'Below Average', 'Average', 'Good — off to Google!', 'Excellent — off to Google!'];
+    let selected = 0;
+
+    function updateStars(val, isHover) {
+      stars.forEach((s, i) => {
+        s.classList.toggle('hovered', isHover && i < val);
+        if (!isHover) s.classList.toggle('selected', i < selected);
+      });
+    }
+
+    stars.forEach(btn => {
+      const v = parseInt(btn.dataset.value);
+
+      btn.addEventListener('mouseenter', () => updateStars(v, true));
+      btn.addEventListener('mouseleave', () => updateStars(0, true));
+
+      btn.addEventListener('click', () => {
+        selected = v;
+        stars.forEach((s, i) => {
+          s.classList.remove('hovered');
+          s.classList.toggle('selected', i < selected);
+        });
+        ratingLabel.textContent = labels[selected];
+        ratingLabel.classList.remove('hidden');
+        ctaBtn.classList.add('active');
+        ctaBtn.textContent = selected >= 4 ? 'Leave a Google Review →' : 'Share Private Feedback →';
+      });
+    });
+
+    ctaBtn.addEventListener('click', () => {
+      if (!selected) return;
+      if (selected >= 4) {
+        window.location.href = 'https://search.google.com/local/writereview?placeid=ChIJ_ZDhqHb4LG0RgzjO62b8yJE';
+      } else {
+        window.location.href = 'private.html?rating=' + selected;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AA Automotive | Queenstown's Trusted Mechanic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0d1117;
+      --primary-light: #161b22;
+      --primary-mid: #1c2333;
+      --accent: #2563eb;
+      --accent-light: #60a5fa;
+      --accent-glow: rgba(37,99,235,0.25);
+      --text: #f1f5f9;
+      --muted: rgba(241,245,249,0.6);
+      --border: rgba(241,245,249,0.08);
+      --card-bg: rgba(22,27,34,0.8);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--primary);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 0;
+      transition: background var(--transition), backdrop-filter var(--transition), box-shadow var(--transition);
+    }
+
+    nav.scrolled {
+      background: rgba(13,17,23,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 2rem;
+    }
+
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo span {
+      color: var(--accent-light);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color var(--transition);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 0.55rem 1.35rem;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      font-size: 0.875rem !important;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition) !important;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: #1d4ed8 !important;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px var(--accent-glow) !important;
+    }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: rgba(13,17,23,0.97);
+      backdrop-filter: blur(20px);
+      padding: 1.5rem 2rem 2rem;
+      gap: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: color var(--transition);
+    }
+
+    .mobile-menu a:hover { color: var(--accent-light); }
+
+    .mobile-menu .nav-cta {
+      border-radius: 50px;
+      padding: 0.75rem 1.5rem;
+      text-align: center;
+      margin-top: 0.5rem;
+      border: none;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.04);
+      transition: transform 8s ease-out;
+    }
+
+    .hero-bg.loaded { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(13,17,23,0.82) 0%, rgba(13,17,23,0.55) 60%, rgba(37,99,235,0.15) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      padding-top: 7rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(37,99,235,0.15);
+      border: 1px solid rgba(37,99,235,0.35);
+      border-radius: 50px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .hero-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+      max-width: 700px;
+    }
+
+    .hero-title .accent { color: var(--accent-light); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--accent-glow);
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid rgba(241,245,249,0.2);
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(241,245,249,0.5);
+      background: rgba(241,245,249,0.05);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .stat-item { }
+
+    .stat-number {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .stat-number .accent { color: var(--accent-light); }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    .hero-scroll svg { opacity: 0.5; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.75;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--primary-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #about::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: var(--primary);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 0);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-image {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      display: block;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 12px 40px rgba(37,99,235,0.4);
+    }
+
+    .about-badge .num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.25rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .about-badge .label {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      font-weight: 500;
+      margin-top: 0.2rem;
+    }
+
+    .about-points {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .about-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .point-icon {
+      width: 38px;
+      height: 38px;
+      background: rgba(37,99,235,0.12);
+      border: 1px solid rgba(37,99,235,0.25);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .point-text strong {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      font-size: 0.95rem;
+    }
+
+    .point-text p {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      background: var(--primary);
+    }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--primary-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(37,99,235,0.3);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .service-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .service-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── GALLERY ── */
+    #gallery {
+      background: var(--primary-light);
+      padding: 6rem 2rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      grid-template-rows: auto;
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item:first-child {
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease, filter var(--transition);
+      filter: brightness(0.85);
+    }
+
+    .gallery-item:first-child img {
+      min-height: 460px;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+      filter: brightness(1);
+    }
+
+    /* ── REVIEWS ── */
+    #reviews {
+      background: var(--primary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reviews-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(37,99,235,0.07) 0%, transparent 70%);
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .reviews-header .section-desc {
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .stars-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      margin: 1rem 0;
+    }
+
+    .star { color: #f59e0b; font-size: 1.5rem; }
+
+    .rating-text {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-left: 0.5rem;
+    }
+
+    .review-count { color: var(--muted); font-size: 0.9rem; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .review-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      backdrop-filter: blur(8px);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(37,99,235,0.25);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .review-stars .star { font-size: 0.95rem; }
+
+    .review-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-style: italic;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .review-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .review-name {
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .review-via {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .google-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--primary-light);
+      position: relative;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info { }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+
+    .contact-detail-icon {
+      width: 42px;
+      height: 42px;
+      background: rgba(37,99,235,0.12);
+      border: 1px solid rgba(37,99,235,0.2);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-detail-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-detail-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .contact-detail-value a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .contact-detail-value a:hover { color: var(--accent-light); }
+
+    .walkins-notice {
+      margin-top: 2rem;
+      background: rgba(37,99,235,0.1);
+      border: 1px solid rgba(37,99,235,0.25);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-light);
+    }
+
+    /* ── FORM ── */
+    .form-wrap {
+      background: var(--primary-mid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+    }
+
+    .form-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.75rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(13,17,23,0.6);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .form-group select {
+      cursor: pointer;
+    }
+
+    .form-group select option {
+      background: var(--primary);
+      color: var(--text);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(241,245,249,0.35); }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-submit {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 1rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      margin-top: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .form-submit:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--accent-glow);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080c12;
+      padding: 3.5rem 2rem 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-brand-name span { color: var(--accent-light); }
+
+    .footer-tagline {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 280px;
+    }
+
+    .footer-col-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: rgba(241,245,249,0.55);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--accent-light); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(241,245,249,0.35);
+    }
+
+    .review-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent-light);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: gap var(--transition), opacity var(--transition);
+    }
+
+    .review-link:hover { opacity: 0.8; gap: 0.75rem; }
+
+    /* ── ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.4,0,0.2,1), transform 0.65s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-image-wrap { max-width: 560px; }
+      .about-badge { right: 0; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 4.5rem 1.25rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-row: span 1; }
+      .gallery-item:first-child img { min-height: 280px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">AA <span>Automotive</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact" class="nav-cta">Book a Service</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Book a Service</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Now Accepting Bookings
+      </div>
+      <h1 class="hero-title">
+        AA<br><span class="accent">Automotive</span>
+      </h1>
+      <p class="hero-sub">Queenstown's Trusted Mechanic — 5-Star Rated. Honest pricing, fast turnaround, quality work you can count on.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Book a Service ↗</a>
+        <a href="tel:+6421128878" class="btn-ghost">📞 Call Us Now</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number">5.0<span class="accent">★</span></div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">25<span class="accent">+</span></div>
+          <div class="stat-label">Verified Reviews</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">QT</div>
+          <div class="stat-label">Based in Queenstown</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      Scroll
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80"
+            alt="AA Automotive mechanic at work in Queenstown"
+            class="about-image"
+          />
+          <div class="about-badge">
+            <div class="num">5.0★</div>
+            <div class="label">25 Google Reviews</div>
+          </div>
+        </div>
+        <div>
+          <span class="section-label reveal">About Us</span>
+          <h2 class="section-title reveal reveal-delay-1">Queenstown's Go-To Mechanic</h2>
+          <p class="section-desc reveal reveal-delay-2">
+            We're the local workshop that Queenstown trusts — from everyday Kiwis to tourists relying on their vehicle to get around. At AA Automotive, we deliver fast turnarounds, honest pricing, and mechanical work done right the first time.
+          </p>
+          <div class="about-points">
+            <div class="about-point reveal reveal-delay-2">
+              <div class="point-icon">✅</div>
+              <div class="point-text">
+                <strong>Honest, Transparent Pricing</strong>
+                <p>No hidden fees. We tell you what's needed and what it'll cost — before we do anything.</p>
+              </div>
+            </div>
+            <div class="about-point reveal reveal-delay-3">
+              <div class="point-icon">⚡</div>
+              <div class="point-text">
+                <strong>Fast Turnaround</strong>
+                <p>We know your vehicle is essential. We work efficiently so you're not off the road any longer than necessary.</p>
+              </div>
+            </div>
+            <div class="about-point reveal reveal-delay-4">
+              <div class="point-icon">🏆</div>
+              <div class="point-text">
+                <strong>Trusted by Locals & Visitors</strong>
+                <p>5 stars from 25 Google reviews says it all. We treat every vehicle — and every customer — with care.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header">
+        <div>
+          <span class="section-label reveal">What We Do</span>
+          <h2 class="section-title reveal reveal-delay-1">Full-Range Auto Services</h2>
+        </div>
+        <p class="section-desc reveal reveal-delay-2" style="text-align:right;">From WOFs to full engine diagnostics — we've got Queenstown covered.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <span class="service-icon">📋</span>
+          <div class="service-name">WOF Inspections</div>
+          <p class="service-desc">Fast, thorough Warrant of Fitness checks to keep you legal and safe on the road. Walk-ins welcome for WOFs.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <span class="service-icon">🔧</span>
+          <div class="service-name">Full Mechanical Repairs</div>
+          <p class="service-desc">From minor fixes to major overhauls — our experienced mechanics handle it all with precision and care.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <span class="service-icon">🛞</span>
+          <div class="service-name">Tyres & Wheels</div>
+          <p class="service-desc">Supply, fitting, balancing, and alignment. We stock a range of quality tyres to suit every vehicle and budget.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <span class="service-icon">🛑</span>
+          <div class="service-name">Brake Services</div>
+          <p class="service-desc">Brake pad replacements, rotor resurfacing, and hydraulic system checks. Don't compromise on your stopping power.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-4">
+          <span class="service-icon">🔬</span>
+          <div class="service-name">Engine Diagnostics</div>
+          <p class="service-desc">Modern scanning and diagnostic tools to pinpoint issues fast — no guesswork, just accurate results and clear answers.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-5">
+          <span class="service-icon">🚗</span>
+          <div class="service-name">Warrant of Fitness</div>
+          <p class="service-desc">Comprehensive WOF assessments meeting NZTA standards. We'll get you sorted quickly so you can get back on the road.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <span class="section-label reveal">Our Workshop</span>
+      <h2 class="section-title reveal reveal-delay-1">See Us in Action</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal">
+          <img
+            src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=800&q=80"
+            alt="AA Automotive workshop interior"
+          />
+        </div>
+        <div class="gallery-item reveal reveal-delay-1">
+          <img
+            src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=800&q=80"
+            alt="Vehicle repair at AA Automotive Queenstown"
+          />
+        </div>
+        <div class="gallery-item reveal reveal-delay-2">
+          <img
+            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"
+            alt="Mechanic servicing a car at AA Automotive"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="reviews-bg"></div>
+    <div class="container">
+      <div class="reviews-header">
+        <span class="section-label reveal">Google Reviews</span>
+        <h2 class="section-title reveal reveal-delay-1">What Our Customers Say</h2>
+        <div class="stars-display reveal reveal-delay-2">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          <span class="rating-text">5.0</span>
+        </div>
+        <p class="review-count reveal reveal-delay-3">Based on 25 verified Google reviews</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card reveal">
+          <div class="review-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="review-text">"Needed a WOF urgently before a big road trip through Fiordland. These guys fit me in same-day and had it done in under an hour. Absolute legends — couldn't have done the trip without them!"</p>
+          <div class="review-author">
+            <div class="review-avatar">JT</div>
+            <div>
+              <div class="review-name">James T.</div>
+              <div class="review-via">Visiting from Auckland · Google Review</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card reveal reveal-delay-1">
+          <div class="review-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="review-text">"I've tried a few mechanics in Queenstown and AA Automotive is hands-down the best. Fair pricing, no upselling, and they actually explain what's wrong with your car in plain English. Highly recommend."</p>
+          <div class="review-author">
+            <div class="review-avatar">SC</div>
+            <div>
+              <div class="review-name">Sarah C.</div>
+              <div class="review-via">Queenstown Local · Google Review</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card reveal reveal-delay-2">
+          <div class="review-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="review-text">"My brakes were grinding when I arrived from Christchurch. They got me in straight away, fixed the problem at a very fair price, and even checked over the whole car. Friendly and professional — 5 stars!"</p>
+          <div class="review-author">
+            <div class="review-avatar">MR</div>
+            <div>
+              <div class="review-name">Marcus R.</div>
+              <div class="review-via">Traveller · Google Review</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="google-badge reveal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Verified reviews on Google Business Profile
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="section-label reveal">Get in Touch</span>
+          <h2 class="section-title reveal reveal-delay-1">Book Your Service</h2>
+          <p class="section-desc reveal reveal-delay-2">
+            Ready to book, or just have a question? Get in touch with the team at AA Automotive — we're here to help.
+          </p>
+          <div class="contact-detail reveal reveal-delay-2">
+            <div class="contact-detail-icon">📞</div>
+            <div>
+              <div class="contact-detail-label">Phone</div>
+              <div class="contact-detail-value"><a href="tel:+6421128878">+64 21 128 8778</a></div>
+            </div>
+          </div>
+          <div class="contact-detail reveal reveal-delay-3">
+            <div class="contact-detail-icon">✉️</div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-value"><a href="mailto:qt@aaservicesnz.com">qt@aaservicesnz.com</a></div>
+            </div>
+          </div>
+          <div class="contact-detail reveal reveal-delay-4">
+            <div class="contact-detail-icon">📍</div>
+            <div>
+              <div class="contact-detail-label">Location</div>
+              <div class="contact-detail-value">Queenstown, New Zealand</div>
+            </div>
+          </div>
+          <div class="walkins-notice reveal reveal-delay-4">
+            🚗 Walk-ins welcome — no appointment needed for WOFs
+          </div>
+        </div>
+        <div class="form-wrap reveal">
+          <div class="form-title">Book a Service</div>
+          <form action="https://api.staticforms.xyz/submit" method="post">
+            <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6" />
+            <div class="form-row">
+              <div class="form-group">
+                <input type="text" name="firstName" placeholder="First Name" required />
+              </div>
+              <div class="form-group">
+                <input type="text" name="lastName" placeholder="Last Name" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <input type="email" name="email" placeholder="Email Address" required />
+            </div>
+            <div class="form-group">
+              <input type="tel" name="phone" placeholder="Phone Number" />
+            </div>
+            <div class="form-group">
+              <select name="service" required>
+                <option value="" disabled selected>Select a Service</option>
+                <option>WOF Inspection</option>
+                <option>Mechanical Repair</option>
+                <option>Tyres &amp; Wheels</option>
+                <option>Brake Service</option>
+                <option>Engine Diagnostics</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <textarea name="message" placeholder="Describe your vehicle issue or preferred appointment time..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">Book Service →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-name">AA <span>Automotive</span></div>
+        <p class="footer-tagline">Queenstown's trusted mechanic. Honest pricing, fast turnaround, 5-star service for locals and visitors alike.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">WOF Inspections</a></li>
+          <li><a href="#services">Mechanical Repairs</a></li>
+          <li><a href="#services">Tyres &amp; Wheels</a></li>
+          <li><a href="#services">Brake Services</a></li>
+          <li><a href="#services">Engine Diagnostics</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Book a Service</a></li>
+          <li><a href="review.html">Leave a Review ★</a></li>
+          <li><a href="mailto:qt@aaservicesnz.com">Email Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 AA Automotive — Queenstown, New Zealand</p>
+      <a href="review.html" class="review-link">Leave us a Review ★ →</a>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // Hero BG
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('load', () => {
+      heroBg.style.backgroundImage = "url('https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=1600&q=80')";
+      heroBg.style.backgroundSize = 'cover';
+      heroBg.style.backgroundPosition = 'center';
+      setTimeout(() => heroBg.classList.add('loaded'), 100);
+    });
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => revealObs.observe(el));
+  </script>
+</body>
+</html>

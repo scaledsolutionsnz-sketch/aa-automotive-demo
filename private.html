@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Feedback | AA Automotive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0d1117;
+      --primary-light: #161b22;
+      --primary-mid: #1c2333;
+      --accent: #2563eb;
+      --accent-light: #60a5fa;
+      --accent-glow: rgba(37,99,235,0.25);
+      --text: #f1f5f9;
+      --muted: rgba(241,245,249,0.6);
+      --border: rgba(241,245,249,0.08);
+      --radius: 14px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--primary);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAV */
+    nav {
+      background: rgba(13,17,23,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--accent-light); }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+
+    .back-link:hover { color: var(--text); }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    main::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .card {
+      background: var(--primary-light);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 3.5rem 3rem;
+      max-width: 540px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      animation: cardIn 0.5s cubic-bezier(0.4,0,0.2,1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .header-icon {
+      width: 64px;
+      height: 64px;
+      background: rgba(37,99,235,0.12);
+      border: 1px solid rgba(37,99,235,0.25);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      margin: 0 auto 1.5rem;
+    }
+
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    /* FORM */
+    .form-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(13,17,23,0.7);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.1rem;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .form-group select {
+      cursor: pointer;
+    }
+
+    .form-group select option {
+      background: var(--primary);
+      color: var(--text);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(241,245,249,0.3); }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-submit {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 1rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      margin-top: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .form-submit:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--accent-glow);
+    }
+
+    /* SUCCESS */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 1rem 0;
+      animation: fadeIn 0.5s ease both;
+    }
+
+    .success-state.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #16a34a, #4ade80);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.25rem;
+      margin: 0 auto 2rem;
+      box-shadow: 0 8px 30px rgba(22,163,74,0.4);
+      animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+
+    .success-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .success-text {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      max-width: 380px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .success-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--primary-mid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.75rem 1.75rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+
+    .success-back:hover {
+      border-color: rgba(37,99,235,0.4);
+      background: rgba(37,99,235,0.08);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: rgba(241,245,249,0.3);
+    }
+
+    @media (max-width: 560px) {
+      .card { padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">AA <span>Automotive</span></a>
+    <a href="index.html" class="back-link">← Back to site</a>
+  </nav>
+
+  <main>
+    <div class="card">
+      <div id="formSection">
+        <div class="card-header">
+          <div class="header-icon">💬</div>
+          <h1 class="card-title">Thanks for Your Feedback</h1>
+          <p class="card-sub">We take all feedback seriously. Please share what we could improve — it helps us do better for every customer.</p>
+        </div>
+
+        <form action="https://api.staticforms.xyz/submit" method="post" id="feedbackForm">
+          <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6" />
+          <input type="hidden" name="redirectTo" value="private.html?submitted=true" />
+
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="John Smith" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="john@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="rating">Your Rating</label>
+            <select id="rating" name="rating">
+              <option value="" disabled selected>Select your rating</option>
+              <option value="1 Star">1 Star — Poor</option>
+              <option value="2 Stars">2 Stars — Below Average</option>
+              <option value="3 Stars">3 Stars — Average</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="feedback">What Could We Have Done Better?</label>
+            <textarea id="feedback" name="feedback" placeholder="Please share any details about your experience and how we can improve..." required></textarea>
+          </div>
+
+          <button type="submit" class="form-submit">Submit Feedback →</button>
+        </form>
+      </div>
+
+      <!-- SUCCESS STATE -->
+      <div class="success-state" id="successState">
+        <div class="success-icon">✓</div>
+        <h2 class="success-title">Feedback Received</h2>
+        <p class="success-text">Thank you for taking the time to share your experience. The team at AA Automotive will review your feedback and take it on board — we genuinely appreciate your honesty.</p>
+        <a href="index.html" class="success-back">← Back to AA Automotive</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 AA Automotive — Queenstown, New Zealand
+  </footer>
+
+  <script>
+    // Pre-fill rating from query param
+    const params = new URLSearchParams(window.location.search);
+    const ratingParam = params.get('rating');
+    if (ratingParam) {
+      const ratingSelect = document.getElementById('rating');
+      const ratingMap = { '1': '1 Star', '2': '2 Stars', '3': '3 Stars' };
+      if (ratingMap[ratingParam]) ratingSelect.value = ratingMap[ratingParam];
+    }
+
+    // Show success if redirected back
+    if (params.get('submitted') === 'true') {
+      document.getElementById('formSection').style.display = 'none';
+      document.getElementById('successState').classList.add('show');
+    }
+
+    // JS submit with success state (intercept form)
+    const form = document.getElementById('feedbackForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('.form-submit');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      try {
+        const formData = new FormData(form);
+        await fetch('https://api.staticforms.xyz/submit', {
+          method: 'POST',
+          body: formData,
+          mode: 'no-cors'
+        });
+      } catch (_) {}
+
+      // Show success regardless (StaticForms returns opaque response with no-cors)
+      document.getElementById('formSection').style.display = 'none';
+      document.getElementById('successState').classList.add('show');
+    });
+  </script>
+</body>
+</html>
